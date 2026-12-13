@@ -1,0 +1,573 @@
+<!-- https://chat.z.ai/c/31ba85f1-95c5-4b1c-84f7-a4566a526d49 @cloud --><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AAAFIX v2.0: High-Performance Brand & Domain Generator</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #181b25; --surface2: #1e2230; --border: #2d3148;
+    --accent: #6c63ff; --accent2: #00e0af; --text: #e2e8f0;
+    --muted: #64748b; --success: #22c55e; --danger: #ef4444; --warn: #f59e0b;
+    --radius: 6px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 13px; line-height: 1.5; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+  
+  header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  header h1 { font-size: 16px; font-weight: 700; color: var(--accent2); letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; }
+  header .badge { background: var(--accent); color: #fff; font-size: 9px; padding: 2px 6px; border-radius: 10px; font-weight: 700; }
+
+  .layout { display: grid; grid-template-columns: 420px 1fr; flex: 1; overflow: hidden; }
+  
+  /* Sidebar */
+  .sidebar { background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; }
+  .sidebar-scroll { padding: 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 15px; }
+  .sidebar-actions { padding: 20px; border-top: 1px solid var(--border); background: var(--bg); }
+  
+  .section-title { font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  
+  .card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; position: relative; transition: 0.2s; }
+  .card.disabled { opacity: 0.5; border-style: dashed; }
+  .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .card-title { font-weight: 700; color: var(--accent2); font-size: 12px; display: flex; align-items: center; gap: 6px; }
+  
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .form-group { display: flex; flex-direction: column; gap: 4px; }
+  .form-label { font-size: 10px; color: var(--muted); font-weight: 600; }
+  
+  textarea, select, input {
+    background: #090a0f; border: 1px solid var(--border); color: var(--text);
+    padding: 8px 10px; border-radius: 4px; font-family: 'Consolas', monospace; font-size: 11px; width: 100%; transition: 0.2s;
+  }
+  textarea { resize: vertical; min-height: 80px; }
+  select:focus, input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  
+  .btn {
+    padding: 10px 16px; border-radius: var(--radius); border: none; cursor: pointer;
+    font-family: inherit; font-size: 12px; font-weight: 700; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-primary { background: var(--accent); color: white; width: 100%; box-shadow: 0 4px 12px rgba(108, 99, 255, 0.3); }
+  .btn-primary:hover { filter: brightness(1.2); }
+  .btn-sm { padding: 4px 8px; font-size: 10px; }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .btn-outline:hover { border-color: var(--accent2); color: var(--accent2); }
+  .btn-ghost { background: transparent; color: var(--muted); border: 1px dashed var(--border); width: 100%; }
+  .btn-ghost:hover { color: var(--accent2); border-color: var(--accent2); }
+  .btn-danger { color: var(--danger); background: transparent; border: none; }
+  .btn-danger:hover { color: #fff; }
+  
+  .toggle { width: 32px; height: 18px; background: var(--border); border-radius: 9px; position: relative; cursor: pointer; transition: 0.3s; }
+  .toggle.active { background: var(--accent); }
+  .toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; background: white; border-radius: 50%; transition: 0.3s; }
+  .toggle.active::after { left: 16px; }
+
+  /* Main Area */
+  .main { display: flex; flex-direction: column; background: #0b0d12; overflow: hidden; }
+  .toolbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; gap: 12px; align-items: center; flex-shrink: 0; }
+  .stats { font-size: 11px; color: var(--muted); display: flex; gap: 15px; }
+  .stats strong { color: var(--accent2); }
+  
+  .results-area { padding: 20px; overflow-y: auto; flex: 1; }
+  .results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+  
+  .res-card {
+    background: var(--surface2); border: 1px solid var(--border); padding: 8px 12px; border-radius: 4px; 
+    display: flex; justify-content: space-between; align-items: center; font-family: 'Consolas', monospace; font-size: 12px;
+    transition: 0.2s; cursor: pointer;
+  }
+  .res-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .res-card .tld { color: var(--muted); }
+
+  /* Status & Modals */
+  #statusBar { position: fixed; bottom: 20px; right: 20px; background: var(--surface); border: 1px solid var(--accent2); color: var(--accent2); padding: 10px 20px; border-radius: var(--radius); font-size: 12px; display: none; z-index: 100; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+  
+  .progress-bar { width: 100%; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; margin-top: 8px; display: none; }
+  .progress-bar .fill { height: 100%; background: var(--accent2); width: 0%; transition: width 0.1s linear; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>AAAFIX <span class="badge">v2.0</span></h1>
+  <div style="font-size: 11px; color: var(--muted); display:flex; align-items:center; gap:10px;">
+    <span>High-Perf Generator</span>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="sidebar-scroll">
+      
+      <div>
+        <div class="section-title">01. Combination Blocks</div>
+        <div id="blocksContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+        <button class="btn btn-ghost" style="margin-top:10px;" onclick="addBlock()">+ ADD COMBINATION BLOCK</button>
+      </div>
+
+      <div>
+        <div class="section-title">02. Top-Level Domains (TLDs)</div>
+        <div class="card">
+          <textarea id="tldList" placeholder=".com&#10;.net&#10;.io"></textarea>
+          <div style="margin-top:8px; display:flex; gap:6px;">
+            <button class="btn btn-outline btn-sm" onclick="loadDefaultTLDs()">Load Defaults</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    
+    <div class="sidebar-actions">
+      <div class="progress-bar" id="progressBar"><div class="fill" id="progressFill"></div></div>
+      <button class="btn btn-primary" id="generateBtn" onclick="startGeneration()">⚡ GENERATE & COMBINE</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="toolbar">
+      <div class="stats">
+        <span>Results: <strong id="statTotal">0</strong></span>
+        <span>Viewing: <strong id="statViewing">0</strong></span>
+      </div>
+      <div style="margin-left:auto; display:flex; gap:8px;">
+        <button class="btn btn-outline btn-sm" onclick="copyResults()">📋 COPY VIEW</button>
+        <button class="btn btn-outline btn-sm" onclick="exportResults()">💾 EXPORT ALL (.txt)</button>
+        <button class="btn btn-danger btn-sm" onclick="clearDB()">🗑 CLEAR DB</button>
+      </div>
+    </div>
+    <div class="results-area" id="resultsArea">
+      <div id="resultsGrid" class="results-grid"></div>
+      <div id="loadMoreTrigger" style="height:1px;"></div>
+    </div>
+  </div>
+</div>
+
+<div id="statusBar"></div>
+
+<script>
+  // --- IndexedDB Setup for Massive Results ---
+  const DB_NAME = 'AAAFIX_DB';
+  const DB_VERSION = 1;
+  const STORE_NAME = 'results';
+  let db = null;
+  let totalResults = 0;
+  let viewedResults = 0;
+  const PAGE_SIZE = 2000; // Load 2000 results at a time into DOM
+
+  function initDB() {
+    return new Promise((resolve, reject) => {
+      const request = indexedDB.open(DB_NAME, DB_VERSION);
+      request.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          db.createObjectStore(STORE_NAME, { autoIncrement: true });
+        }
+      };
+      request.onsuccess = (e) => { db = e.target.result; resolve(db); };
+      request.onerror = (e) => reject(e.target.error);
+    });
+  }
+
+  function clearDB() {
+    return new Promise((resolve) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).clear();
+      tx.oncomplete = () => {
+        totalResults = 0; viewedResults = 0;
+        document.getElementById('resultsGrid').innerHTML = '';
+        updateStats();
+        resolve();
+      };
+    });
+  }
+
+  function addResultsToDB(chunk) {
+    return new Promise((resolve) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      const store = tx.objectStore(STORE_NAME);
+      chunk.forEach(item => store.add(item));
+      tx.oncomplete = () => resolve();
+    });
+  }
+
+  function getResultsFromDB(limit, offset) {
+    return new Promise((resolve) => {
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const store = tx.objectStore(STORE_NAME);
+      const results = [];
+      const cursorReq = store.openCursor();
+      let skipped = 0;
+      cursorReq.onsuccess = (e) => {
+        const cursor = e.target.result;
+        if (cursor) {
+          if (skipped < offset) { skipped++; cursor.advance(offset - skipped + 1); return; }
+          if (results.length < limit) { results.push(cursor.value); cursor.continue(); } 
+          else { resolve(results); }
+        } else { resolve(results); }
+      };
+    });
+  }
+
+  function getAllResultsFromDB() {
+    return new Promise((resolve) => {
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const store = tx.objectStore(STORE_NAME);
+      const req = store.getAll();
+      req.onsuccess = () => resolve(req.result);
+    });
+  }
+
+  // --- Web Worker for Non-Blocking Generation ---
+  const workerScript = `
+    self.onmessage = function(e) {
+      const { blocks, tlds } = e.data;
+      
+      // Pre-process and filter blocks
+      const processedBlocks = blocks.map(block => {
+          let words = block.data.split('\\n').map(w => w.trim()).filter(w => w.length > 0);
+          
+          // Apply Filters
+          if (block.filters.minLen > 0) words = words.filter(w => w.length >= block.filters.minLen);
+          if (block.filters.maxLen > 0) words = words.filter(w => w.length <= block.filters.maxLen);
+          if (block.filters.regex) {
+              try { const re = new RegExp(block.filters.regex); words = words.filter(w => re.test(w)); } catch(e) {}
+          }
+          if (block.filters.startVowel) words = words.filter(w => /^[aeiou]/i.test(w));
+          if (block.filters.endVowel) words = words.filter(w => /[aeiou]$/i.test(w));
+          
+          return words;
+      });
+
+      if (processedBlocks.length === 0 || processedBlocks.some(b => b.length === 0)) {
+          self.postMessage({ type: 'error', msg: 'No valid words in one or more blocks.' });
+          return;
+      }
+
+      // Estimate total to check memory limits
+      let estimatedTotal = 1;
+      processedBlocks.forEach(b => estimatedTotal *= b.length);
+      estimatedTotal *= tlds.length;
+      
+      if (estimatedTotal > 50000000) {
+          self.postMessage({ type: 'error', msg: 'Limit exceeded (50M max). Reduce inputs.' });
+          return;
+      }
+
+      self.postMessage({ type: 'progress', progress: 10, msg: 'Generating combinations...' });
+
+      // Cartesian Product Generator (Memory Efficient)
+      function* cartesian(blocks) {
+          if (blocks.length === 0) { yield []; return; }
+          const [first, ...rest] = blocks;
+          for (const item of first) {
+              for (const combo of cartesian(rest)) {
+                  yield [item, ...combo];
+              }
+          }
+      }
+
+      let chunk = [];
+      let count = 0;
+      const chunkSize = 5000;
+
+      for (const combo of cartesian(processedBlocks)) {
+          const baseWord = combo.join('');
+          for (const tld of tlds) {
+              chunk.push(baseWord + tld);
+              count++;
+              if (chunk.length >= chunkSize) {
+                  self.postMessage({ type: 'chunk', data: chunk, count: count });
+                  chunk = [];
+              }
+          }
+      }
+
+      if (chunk.length > 0) {
+          self.postMessage({ type: 'chunk', data: chunk, count: count });
+      }
+
+      self.postMessage({ type: 'done', total: count });
+    };
+  `;
+
+  const workerBlob = new Blob([workerScript], { type: 'application/javascript' });
+  const workerUrl = URL.createObjectURL(workerBlob);
+  let worker = null;
+
+  // --- Block Management & UI ---
+  let blocksState = [];
+  let blockIdCounter = 0;
+
+  function getDefaultSuffixes() {
+    return "ab\nac\nad\naf\nag\nage\nah\nai\nak\nake\nal\nale\nam\nan\nana\nance\nand\nano\nant\nap\napp\nar\nas\nat\nax\nay\naz\nazz\nba\nbad\nbal\nban\nbar\nbas\nbat\nbe\nbed\nbel\nben\nber\nbet\nbi\nbid\nbil\nbin\nbir\nbis\nbit\nble\nbo\nbod\nbol\nbon\nbor\nbot\nbu\nbud\nbul\nbun\nbur\nbus\nbut\nca\ncab\ncad\ncal\ncam\ncan\ncap\nce\nced\ncel\ncen\ncer\nces\ncet\nci\ncian\ncid\ncil\ncin\ncion\ncir\ncis\ncit\ncle\nco\ncod\ncol\ncon\ncor\ncos\ncot\ncu\ncud\ncul\ncun\ncur\ncus\ncut\ncy\nda\ndab\ndad\ndal\ndan\ndap\ndar\nde\ndeb\ndel\nden\nder\ndes\ndet\ndge\ndi\ndib\ndid\ndil\ndin\ndip\ndir\ndo\ndob\ndod\ndol\ndom\ndon\ndop\ndor\nds\ndu\ndub\ndud\ndul\ndun\ndup\ndur\ndy\neb\nec\ned\nef\neg\nega\nego\nei\nek\nel\nem\nema\nemo\nen\nence\neo\nep\ner\nera\nere\neri\nero\neru\nery\nes\nesi\neso\nesque\net\neta\neti\neto\neu\neur\nex\nez\neza\nezi\nezo\nezz\nfa\nfab\nfad\nfal\nfan\nfar\nfas\nfe\nfeb\nfed\nfel\nfen\nfer\nfes\nfi\nfib\nfic\nfid\nfil\nfin\nfir\nfis\nfo\nfob\nfod\nfol\nfon\nfor\nfos\nfu\nfub\nfud\nful\nfun\nfur\nfus\nfy\nga\ngab\ngad\ngal\ngan\ngap\ngar\nge\ngeb\nged\ngel\ngen\nger\nges\nght\ngi\ngib\ngid\ngil\ngin\ngip\ngir\ngle\ngo\ngob\ngod\ngol\ngon\ngop\ngor\ngu\ngub\ngud\ngue\ngul\ngun\ngup\ngur\nha\nhab\nhad\nhal\nhan\nhap\nhar\nhe\nheb\nhed\nhel\nhen\nhep\nher\nhi\nhib\nhid\nhil\nhin\nhip\nhir\nho\nhob\nhod\nhol\nhon\nhood\nhop\nhor\nhu\nhub\nhud\nhul\nhun\nhup\nhur\nia\niac\nial\nian\niar\nias\niat\nib\niba\nibe\nibi\nibo\nic\nice\nici\nico\nid\nida\nide\nidi\nido\nier\nies\niest\nif\nifa\nife\nifi\nifo\nify\nig\niga\nige\night\nigi\nigo\nija\nije\niji\nijo\nik\nike\nil\nila\nile\nili\nilo\nim\nima\nime\nimi\nimo\nin\nina\nine\ning\nini\nino\nio\nion\nip\nipe\nipi\nipt\nir\nira\nire\niri\niro\nis\nisa\nise\nish\nisi\niso\nist\nit\nita\nite\niti\nito\nity\nium\nive\nix\nixa\nixe\nixi\nixo\niya\niye\niyi\niyo\niz\nizz\nja\njab\njal\njan\njap\njar\nje\njeb\njed\njel\njen\njep\njer\nji\njib\njid\njil\njin\njip\njir\njo\njob\njod\njol\njon\njop\njor\nju\njub\njud\njul\njun\njup\njur\nka\nkab\nkad\nkal\nkan\nkap\nkar\nke\nkeb\nked\nkel\nken\nkep\nker\nki\nkib\nkid\nkil\nkin\nkip\nkir\nkle\nko\nkob\nkod\nkol\nkon\nkop\nkor\nku\nkub\nkud\nkul\nkun\nkup\nkur\nky\nla\nlab\nlad\nlag\nlap\nlar\nlas\nle\nleb\nled\nleg\nlep\nler\nles\nless\nlet\nli\nlib\nlid\nlig\nling\nlip\nlis\nlit\nlo\nlob\nlod\nlog\nlop\nlor\nlos\nlu\nlub\nlud\nlug\nlup\nlus\nlut\nly\nma\nmad\nmag\nman\nmap\nmar\nmas\nme\nmed\nmeg\nmen\nment\nmer\nmes\nmet\nmi\nmid\nmig\nmil\nmim\nming\nmir\nmis\nmo\nmod\nmog\nmom\nmon\nmor\nmos\nmu\nmud\nmug\nmum\nmun\nmur\nmus\nna\nnab\nnag\nnan\nnap\nnar\nnas\nnce\nnd\nne\nneb\nneg\nnen\nnep\nner\nnes\nness\nng\nni\nnib\nnig\nnil\nnim\nnip\nnir\nnk\nno\nnob\nnog\nnomy\nnon\nnop\nnor\nnos\nnu\nnub\nnug\nnun\nnup\nnur\nnus\nny\nob\noc\nock\nod\nof\nog\noi\noid\nok\noke\nol\nology\nom\nomer\nomy\non\nop\nor\nos\not\nous\nova\nove\novi\novo\nox\noz\npa\npad\npag\npal\npan\npap\npar\npe\nped\npeg\npel\npen\npep\nper\nphy\npi\npid\npig\npil\npin\npip\npir\nple\npo\npod\npog\npol\npon\npop\npor\npt\npu\npud\npug\npul\npun\npup\npur\nra\nrab\nrag\nran\nrap\nras\nrat\nre\nreb\nreg\nren\nrep\nres\nret\nri\nrib\nrig\nrin\nrip\nris\nrit\nro\nrob\nrog\nron\nrop\nros\nrot\nru\nrub\nrug\nrun\nrup\nrus\nrut\nry\nsa\nsab\nsag\nsal\nsan\nsap\nsar\nse\nseb\nseg\nsel\nsen\nsep\nser\nsh\nsi\nsib\nsig\nsil\nsin\nsion\nsip\nsir\nsly\nso\nsob\nsog\nsol\nson\nsop\nsor\nsu\nsub\nsug\nsul\nsun\nsup\nsur\nsy\nta\ntab\ntad\ntal\ntan\ntap\ntar\ntch\nte\nteb\nteg\ntel\nten\ntep\nter\nth\nther\nti\ntib\ntig\ntil\ntin\ntion\ntip\ntir\ntle\nto\ntob\ntog\ntol\nton\ntop\ntor\ntty\ntu\ntub\ntug\ntul\ntun\ntup\ntur\nty\nua\nual\nuan\nuar\nuas\nuat\nub\nuba\nube\nubi\nubo\nuc\nuce\nuci\nuco\nuct\nud\nuda\nude\nudi\nudo\nue\nuf\nufa\nufe\nufi\nufo\nug\nuga\nuge\nugi\nugo\nui\nuja\nuje\nuji\nujo\nuk\nul\nula\nule\nuli\nulo\num\numa\nume\numi\numo\nun\nuna\nune\nuni\nuno\nuo\nup\nupa\nupe\nupi\nupo\nur\nura\nure\nuri\nuro\nus\nusa\nuse\nusi\nuso\nut\nuta\nute\nuti\nuto\nux\nuxa\nuxe\nuxi\nuxo\nuz\nuzz\nva\nvab\nvad\nval\nvan\nvap\nvar\nve\nveb\nveg\nvel\nven\nvep\nver\nvi\nvib\nvig\nvil\nvin\nvip\nvir\nvo\nvob\nvog\nvol\nvon\nvop\nvor\nvu\nvub\nvug\nvul\nvun\nvup\nvur\nvy\nwa\nwab\nwad\nwal\nwan\nwap\nwar\nwe\nweb\nwed\nwel\nwen\nwep\nwer\nwi\nwib\nwid\nwil\nwin\nwip\nwir\nwo\nwob\nwod\nwol\nwon\nwop\nwor\nwu\nwub\nwud\nwul\nwun\nwup\nwur\nxa\nxab\nxad\nxal\nxan\nxap\nxar\nxe\nxeb\nxed\nxel\nxen\nxep\nxer\nxi\nxib\nxid\nxil\nxin\nxion\nxip\nxir\nxo\nxob\nxod\nxol\nxon\nxop\nxor\nxu\nxub\nxud\nxul\nxun\nxup\nxur\ny\nya\nyab\nyad\nyal\nyan\nyap\nyar\nye\nyeb\nyed\nyel\nyen\nyep\nyer\nyi\nyib\nyid\nyil\nyin\nyip\nyir\nyn\nyo\nyob\nyod\nyol\nyon\nyop\nyor\nys\nyu\nyub\nyud\nyul\nyun\nyup\nyur\nyy\nza\nzab\nzad\nzal\nzan\nzap\nzar\nze\nzeb\nzed\nzel\nzen\nzep\nzer\nzi\nzib\nzid\nzil\nzin\nzip\nzir\nzo\nzob\nzod\nzol\nzon\nzop\nzor\nzu\nzub\nzud\nzul\nzun\nzup\nzur\nzy";
+  }
+
+  function addBlock(data = null) {
+    const id = `block-${blockIdCounter++}`;
+    const state = data || {
+      id: id,
+      title: blocksState.length === 0 ? 'Prefixes' : blocksState.length === 1 ? 'Suffixes' : `Segment ${blocksState.length + 1}`,
+      data: blocksState.length === 1 ? getDefaultSuffixes() : '',
+      enabled: true,
+      filters: { minLen: 0, maxLen: 0, regex: '', startVowel: false, endVowel: false }
+    };
+    state.id = id;
+    blocksState.push(state);
+    renderBlock(state);
+    saveState();
+  }
+
+  function renderBlock(state) {
+    const container = document.getElementById('blocksContainer');
+    const div = document.createElement('div');
+    div.className = `card ${state.enabled ? '' : 'disabled'}`;
+    div.id = state.id;
+    div.innerHTML = `
+      <div class="card-header">
+        <div class="card-title">
+          <div class="toggle ${state.enabled ? 'active' : ''}" onclick="toggleBlock('${state.id}', this)"></div>
+          <input type="text" value="${state.title}" style="width: 100px; background:transparent; border:none; color:var(--accent2); font-weight:700; font-size:12px; padding:0;" onchange="updateBlockTitle('${state.id}', this.value)">
+        </div>
+        <div style="display:flex; gap:4px;">
+          <button class="btn btn-outline btn-sm" onclick="importBlock('${state.id}')">Import</button>
+          <button class="btn btn-outline btn-sm" onclick="exportBlock('${state.id}')">Export</button>
+          <button class="btn btn-danger btn-sm" onclick="removeBlock('${state.id}')">✕</button>
+        </div>
+      </div>
+      <textarea class="block-data" oninput="updateBlockData('${state.id}', this.value)" placeholder="One word per line...">${state.data}</textarea>
+      <div class="form-grid" style="margin-top:10px;">
+        <div class="form-group">
+          <label class="form-label">Min Length</label>
+          <input type="number" class="f-minLen" value="${state.filters.minLen}" min="0" onchange="updateFilter('${state.id}', 'minLen', this.value)">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Max Length (0=∞)</label>
+          <input type="number" class="f-maxLen" value="${state.filters.maxLen}" min="0" onchange="updateFilter('${state.id}', 'maxLen', this.value)">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Regex Match</label>
+          <input type="text" class="f-regex" value="${state.filters.regex}" placeholder="e.g. ^[a-z]+" onchange="updateFilter('${state.id}', 'regex', this.value)">
+        </div>
+        <div class="form-group" style="flex-direction:row; align-items:center; gap:10px; padding-top:14px;">
+          <label class="form-label" style="margin:0; cursor:pointer;" onclick="updateFilter('${state.id}', 'startVowel', !findState('${state.id}').filters.startVowel)">
+            <input type="checkbox" class="f-startVowel" ${state.filters.startVowel ? 'checked' : ''} onclick="updateFilter('${state.id}', 'startVowel', this.checked)"> Start Vowel
+          </label>
+          <label class="form-label" style="margin:0; cursor:pointer;" onclick="updateFilter('${state.id}', 'endVowel', !findState('${state.id}').filters.endVowel)">
+            <input type="checkbox" class="f-endVowel" ${state.filters.endVowel ? 'checked' : ''} onclick="updateFilter('${state.id}', 'endVowel', this.checked)"> End Vowel
+          </label>
+        </div>
+      </div>
+    `;
+    container.appendChild(div);
+  }
+
+  function findState(id) { return blocksState.find(b => b.id === id); }
+
+  function toggleBlock(id, el) {
+    const state = findState(id);
+    state.enabled = !state.enabled;
+    el.classList.toggle('active');
+    document.getElementById(id).classList.toggle('disabled');
+    saveState();
+  }
+
+  function updateBlockTitle(id, val) { findState(id).title = val; saveState(); }
+  function updateBlockData(id, val) { findState(id).data = val; saveState(); }
+  function updateFilter(id, key, val) {
+    const state = findState(id);
+    if (key === 'minLen' || key === 'maxLen') val = parseInt(val) || 0;
+    state.filters[key] = val;
+    saveState();
+  }
+
+  function removeBlock(id) {
+    blocksState = blocksState.filter(b => b.id !== id);
+    document.getElementById(id).remove();
+    saveState();
+  }
+
+  function importBlock(id) {
+    const input = document.createElement('input');
+    input.type = 'file'; input.accept = '.txt,.csv';
+    input.onchange = e => {
+      const file = e.target.files[0];
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const text = ev.target.result.replace(/,/g, '\n');
+        findState(id).data = text;
+        document.querySelector(`#${id} textarea`).value = text;
+        saveState();
+      };
+      reader.readAsText(file);
+    };
+    input.click();
+  }
+
+  function exportBlock(id) {
+    const state = findState(id);
+    const blob = new Blob([state.data], {type: 'text/plain'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${state.title}.txt`; a.click();
+  }
+
+  function loadDefaultTLDs() {
+    document.getElementById('tldList').value = '.com\n.net\n.org\n.io\n.co\n.ai\n.dev\n.app\n.xyz\n.tech';
+    saveState();
+  }
+
+  // --- Persistence ---
+  function saveState() {
+    const payload = {
+      blocks: blocksState,
+      tlds: document.getElementById('tldList').value
+    };
+    localStorage.setItem('aaafix_state', JSON.stringify(payload));
+  }
+
+  function loadState() {
+    const saved = localStorage.getItem('aaafix_state');
+    if (saved) {
+      const payload = JSON.parse(saved);
+      payload.blocks.forEach(b => {
+        blockIdCounter++;
+        b.id = `block-${blockIdCounter}`;
+        blocksState.push(b);
+        renderBlock(b);
+      });
+      document.getElementById('tldList').value = payload.tlds || '';
+    } else {
+      addBlock(); // Prefix
+      addBlock(); // Suffix
+      loadDefaultTLDs();
+    }
+  }
+
+  // --- Generation Pipeline ---
+  async function startGeneration() {
+    if (worker) worker.terminate();
+    worker = new Worker(workerUrl);
+    
+    const btn = document.getElementById('generateBtn');
+    const pBar = document.getElementById('progressBar');
+    const pFill = document.getElementById('progressFill');
+    
+    btn.disabled = true; btn.innerText = "⏳ PROCESSING..."; 
+    pBar.style.display = 'block'; pFill.style.width = '10%';
+    
+    await clearDB();
+    viewedResults = 0;
+    document.getElementById('resultsGrid').innerHTML = '';
+
+    const enabledBlocks = blocksState.filter(b => b.enabled && b.data.trim().length > 0);
+    const tlds = document.getElementById('tldList').value.split('\n').map(t => t.trim()).filter(t => t.length > 0);
+
+    if (enabledBlocks.length === 0) {
+      showStatus("No enabled blocks with data found.", true);
+      btn.disabled = false; btn.innerText = "⚡ GENERATE & COMBINE"; pBar.style.display = 'none';
+      return;
+    }
+
+    worker.onmessage = async (e) => {
+      if (e.data.type === 'chunk') {
+        await addResultsToDB(e.data.data);
+        totalResults = e.data.count;
+        updateStats();
+        const progress = Math.min(90, 10 + (totalResults / 100000) * 10); // Fake smooth scaling
+        pFill.style.width = `${progress}%`;
+        
+        // Stream initial view
+        if (viewedResults < PAGE_SIZE) {
+          await loadMoreResults();
+        }
+      } else if (e.data.type === 'done') {
+        totalResults = e.data.total;
+        updateStats();
+        btn.disabled = false; btn.innerText = "⚡ GENERATE & COMBINE";
+        pFill.style.width = '100%';
+        setTimeout(() => pBar.style.display = 'none', 1000);
+        await loadMoreResults();
+        showStatus(`Done! ${totalResults.toLocaleString()} combinations generated.`);
+      } else if (e.data.type === 'error') {
+        showStatus(e.data.msg, true);
+        btn.disabled = false; btn.innerText = "⚡ GENERATE & COMBINE"; pBar.style.display = 'none';
+      }
+    };
+
+    worker.postMessage({ blocks: enabledBlocks, tlds });
+  }
+
+  // --- Infinite Scroll / View Rendering ---
+  async function loadMoreResults() {
+    if (viewedResults >= totalResults) return;
+    const newResults = await getResultsFromDB(PAGE_SIZE, viewedResults);
+    const grid = document.getElementById('resultsGrid');
+    
+    const fragment = document.createDocumentFragment();
+    newResults.forEach(res => {
+      const div = document.createElement('div');
+      div.className = 'res-card';
+      // Split TLD for styling if possible
+      const lastDot = res.lastIndexOf('.');
+      if (lastDot > 0) {
+        div.innerHTML = `<span>${res.substring(0, lastDot)}<span class="tld">${res.substring(lastDot)}</span></span>`;
+      } else {
+        div.innerText = res;
+      }
+      fragment.appendChild(div);
+    });
+    
+    grid.appendChild(fragment);
+    viewedResults += newResults.length;
+    updateStats();
+  }
+
+  const resultsArea = document.getElementById('resultsArea');
+  resultsArea.addEventListener('scroll', async () => {
+    if (resultsArea.scrollTop + resultsArea.clientHeight >= resultsArea.scrollHeight - 200) {
+      if (viewedResults < totalResults) {
+        await loadMoreResults();
+      }
+    }
+  });
+
+  function updateStats() {
+    document.getElementById('statTotal').innerText = totalResults.toLocaleString();
+    document.getElementById('statViewing').innerText = viewedResults.toLocaleString();
+  }
+
+  // --- Export / Copy ---
+  async function copyResults() {
+    showStatus("Copying view to clipboard...");
+    const items = Array.from(document.querySelectorAll('.res-card span')).map(el => el.textContent);
+    await navigator.clipboard.writeText(items.join('\n'));
+    showStatus("Copied!");
+  }
+
+  async function exportResults() {
+    showStatus("Exporting database to file... this may take a moment for large sets.");
+    const allData = await getAllResultsFromDB();
+    const blob = new Blob([allData.join('\n')], {type: 'text/plain'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `AAAFIX_Export_${Date.now()}.txt`;
+    a.click();
+    showStatus("Export complete.");
+  }
+
+  function showStatus(msg, isError = false) {
+    const bar = document.getElementById('statusBar');
+    bar.innerText = msg;
+    bar.style.color = isError ? 'var(--danger)' : 'var(--accent2)';
+    bar.style.borderColor = isError ? 'var(--danger)' : 'var(--accent2)';
+    bar.style.display = 'block';
+    setTimeout(() => bar.style.display = 'none', 4000);
+  }
+
+  // --- Init ---
+  window.addEventListener('DOMContentLoaded', async () => {
+    await initDB();
+    loadState();
+    document.getElementById('tldList').addEventListener('input', saveState);
+  });
+</script>
+</body>
+</html>
