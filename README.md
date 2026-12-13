@@ -2,6 +2,10 @@
 
 > A Local-First, Client-Side Brand Name & Domain Mining Engine — Unlimited Combination Blocks, Per-Segment Length/Regex/Vowel Filters, Non-Blocking Web Worker Processing (Up to 50M Combinations), IndexedDB Persistence, Infinite-Scroll Inspection, and One-Click TXT/CSV Workflows.
 
+📦 **Repo on Github:** [github.com/iendure/aaafix](https://github.com/iendure/aaafix/) · **ENDURE Apps:**  [apps.endure.digital](https://apps.endure.digital/)
+
+&nbsp;
+
 <a href="https://endure.digital" title="ENDURE AAAFIX — Brand Name & Domain Name Combinatorial Generator"><img src="https://raw.githubusercontent.com/iendure/aaafix/refs/heads/main/og-image.jpg" alt="ENDURE AAAFIX — Brand Name & Domain Name Combinatorial Generator" width="100%" /></a>
 
 **Turn unstructured naming brainstorms into clean, scalable domain candidate lists. ⚡ Multi-block Cartesian synthesis, Web Worker execution, IndexedDB storage, regex and phonetic filters, custom TLD cross-multiplication, and zero-server privacy. 🛠️ Single-file HTML5 app built by ENDURE.**
