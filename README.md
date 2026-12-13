@@ -1,12 +1,12 @@
 # AAAFIX by ENDURE — High-Performance Brand Name & Domain Name Combinatorial Generator
 
-> **Turn unstructured naming brainstorms into clean, scalable domain candidate lists. ⚡ Multi-block Cartesian synthesis, Web Worker execution, IndexedDB storage, regex and phonetic filters, custom TLD cross-multiplication, and zero-server privacy. 🛠️ Single-file HTML5 app built by ENDURE.**
-
-**A Local-First, Client-Side Brand Name & Domain Mining Engine — Unlimited Combination Blocks, Per-Segment Length/Regex/Vowel Filters, Non-Blocking Web Worker Processing (Up to 50M Combinations), IndexedDB Persistence, Infinite-Scroll Inspection, and One-Click TXT/CSV Workflows.**
-
-`#domain-names` `#domain-investing` `#domaining` `#brand-naming` `#domain-generator` `#naming-tool` `#html5` `#javascript` `#web-workers` `#indexeddb` `#endure` `#aaafix`
+> **A Local-First, Client-Side Brand Name & Domain Mining Engine — Unlimited Combination Blocks, Per-Segment Length/Regex/Vowel Filters, Non-Blocking Web Worker Processing (Up to 50M Combinations), IndexedDB Persistence, Infinite-Scroll Inspection, and One-Click TXT/CSV Workflows.**
 
 <a href="https://endure.digital" title="ENDURE AAAFIX — Brand Name & Domain Name Combinatorial Generator"><img src="https://raw.githubusercontent.com/iendure/aaafix/refs/heads/main/og-image.jpg" alt="ENDURE AAAFIX — Brand Name & Domain Name Combinatorial Generator" width="100%" /></a>
+
+**Turn unstructured naming brainstorms into clean, scalable domain candidate lists. ⚡ Multi-block Cartesian synthesis, Web Worker execution, IndexedDB storage, regex and phonetic filters, custom TLD cross-multiplication, and zero-server privacy. 🛠️ Single-file HTML5 app built by ENDURE.**
+
+`#domain-names` `#domain-investing` `#domaining` `#brand-naming` `#domain-generator` `#naming-tool` `#html5` `#javascript` `#web-workers` `#indexeddb` `#endure` `#aaafix`
 
 [![Author](https://img.shields.io/badge/Author-ENDURE%20(%40iendure)-00e0af?style=for-the-badge)](https://github.com/iendure)
 [![Website](https://img.shields.io/badge/Garden-endure.digital-111317?style=for-the-badge)](https://endure.digital)
