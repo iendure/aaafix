@@ -1,6 +1,6 @@
 # AAAFIX by ENDURE — High-Performance Brand Name & Domain Name Combinatorial Generator
 
-> **A Local-First, Client-Side Brand Name & Domain Mining Engine — Unlimited Combination Blocks, Per-Segment Length/Regex/Vowel Filters, Non-Blocking Web Worker Processing (Up to 50M Combinations), IndexedDB Persistence, Infinite-Scroll Inspection, and One-Click TXT/CSV Workflows.**
+> A Local-First, Client-Side Brand Name & Domain Mining Engine — Unlimited Combination Blocks, Per-Segment Length/Regex/Vowel Filters, Non-Blocking Web Worker Processing (Up to 50M Combinations), IndexedDB Persistence, Infinite-Scroll Inspection, and One-Click TXT/CSV Workflows.
 
 <a href="https://endure.digital" title="ENDURE AAAFIX — Brand Name & Domain Name Combinatorial Generator"><img src="https://raw.githubusercontent.com/iendure/aaafix/refs/heads/main/og-image.jpg" alt="ENDURE AAAFIX — Brand Name & Domain Name Combinatorial Generator" width="100%" /></a>
 
@@ -8,15 +8,9 @@
 
 `#domain-names` `#domain-investing` `#domaining` `#brand-naming` `#domain-generator` `#naming-tool` `#html5` `#javascript` `#web-workers` `#indexeddb` `#endure` `#aaafix`
 
-[![Author](https://img.shields.io/badge/Author-ENDURE%20(%40iendure)-00e0af?style=for-the-badge)](https://github.com/iendure)
-[![Website](https://img.shields.io/badge/Garden-endure.digital-111317?style=for-the-badge)](https://endure.digital)
-[![Lab](https://img.shields.io/badge/Lab-endure.digital%2Fen%2Flab-161b22?style=for-the-badge)](https://endure.digital/en/lab/)
-[![License](https://img.shields.io/badge/License-Private%20%2F%20All%20Rights%20Reserved-1e293b?style=for-the-badge)](LICENSE)
+[![Author](https://img.shields.io/badge/Author-ENDURE%20(%40iendure)-00e0af?style=for-the-badge)](https://github.com/iendure) [![Website](https://img.shields.io/badge/Garden-endure.digital-111317?style=for-the-badge)](https://endure.digital) [![Lab](https://img.shields.io/badge/Lab-endure.digital%2Fen%2Flab-161b22?style=for-the-badge)](https://endure.digital/en/lab/) [![License](https://img.shields.io/badge/License-Private%20%2F%20All%20Rights%20Reserved-1e293b?style=for-the-badge)](LICENSE)
 
-[![GitHub](https://img.shields.io/badge/GitHub-%40iendure-111827?style=for-the-badge&logo=github)](https://github.com/iendure)
-[![YouTube](https://img.shields.io/badge/YouTube-%40endure.digital-FF0000?style=for-the-badge&logo=youtube)](https://www.youtube.com/@endure.digital/)
-[![Instagram](https://img.shields.io/badge/Instagram-%40endure.digital-E4405F?style=for-the-badge&logo=instagram)](https://www.instagram.com/endure.digital/)
-[![X](https://img.shields.io/badge/X-%40endure__digital-000000?style=for-the-badge&logo=x)](https://x.com/endure_digital)
+[![GitHub](https://img.shields.io/badge/GitHub-%40iendure-111827?style=for-the-badge&logo=github)](https://github.com/iendure) [![YouTube](https://img.shields.io/badge/YouTube-%40endure.digital-FF0000?style=for-the-badge&logo=youtube)](https://www.youtube.com/@endure.digital/) [![Instagram](https://img.shields.io/badge/Instagram-%40endure.digital-E4405F?style=for-the-badge&logo=instagram)](https://www.instagram.com/endure.digital/) [![X](https://img.shields.io/badge/X-%40endure__digital-000000?style=for-the-badge&logo=x)](https://x.com/endure_digital)
 
 ---
 
@@ -368,25 +362,155 @@ AAAFIX enforces a built-in safety cap of **`50,000,000` (50 million) combination
 
 ---
 
+&nbsp;
+
+&nbsp;
+
 ## About ENDURE & Digital Ecosystem
 
 **ENDURE** (**[endure.digital](https://endure.digital)** · GitHub: **[`@iendure`](https://github.com/iendure)**) is the personal brand, software lab, and digital architecture ecosystem of **Fernando José Caicedo Albarello**—Systems Engineer, Information Architect, SEO/AEO/GEO Specialist, and independent domain portfolio builder.
 
-Guided by a local-first, zero-SaaS engineering philosophy, the ENDURE lab builds fast, self-contained utilities for Linux workstations, web architecture, semantic knowledge systems, and digital asset curation:
+Guided by a local-first, zero-SaaS engineering philosophy, ENDURE builds fast, self-contained utilities for Linux workstations, web architecture, semantic knowledge systems, and digital asset curation, focused on endurance and performance:
 
-* **Digital Garden & Hub:** [endure.digital](https://endure.digital)
-* **Software Lab & Open Utilities:** [endure.digital/en/lab/](https://endure.digital/en/lab/)
-* **GitHub Repositories:** [github.com/iendure](https://github.com/iendure)
-* **Video & Social Channels:** [YouTube (`@endure.digital`)](https://www.youtube.com/@endure.digital/) · [Instagram (`@endure.digital`)](https://www.instagram.com/endure.digital/) · [X (`@endure_digital`)](https://x.com/endure_digital)
+**ENDURE AAAFIX** is part of the software lab and private utility suite built by **ENDURE** (`@iendure`) — the digital garden and editorial ecosystem of **Fernando José Caicedo Albarello**[cite: 1].
+
+- **Author & Creator:** ENDURE (`@iendure`) — Fernando José Caicedo Albarello
+- **Knowledge Garden & Main Site:** [https://endure.digital](https://endure.digital)
+- **Software Lab:** [https://endure.digital/en/lab/](https://endure.digital/en/lab/)
+- **GitHub (`@iendure`):** [https://github.com/iendure](https://github.com/iendure)
+- **YouTube (`@endure.digital`):** [https://www.youtube.com/@endure.digital/](https://www.youtube.com/@endure.digital/)
+- **Instagram (`@endure.digital`):** [https://www.instagram.com/endure.digital/](https://www.instagram.com/endure.digital/)
+- **X / Twitter (`@endure_digital`):** [https://x.com/endure_digital](https://x.com/endure_digital)
+
+`#aaafix` `#endure` `#domain-names` `#domain-investing` `#domaining` `#brand-naming` `#domain-generator` `#html5` `#javascript` `#web-workers` `#indexeddb` `#local-first`
 
 ---
 
-## License & Usage Notice
+## Common Search Terms
 
-`AAAFIX` is maintained as a **Private HTML App** and proprietary internal utility built by **ENDURE** (`https://endure.digital`)[cite: 1]. Unless a separate `LICENSE` file in this repository explicitly grants redistribution or modification rights, all rights are reserved by the author.
+<sub>
+domain name generator · brand name generator · domain generator tool · bulk domain generator ·
+domain mining tool · domain investing software · domaining tools · domain name ideas ·
+brandable domain generator · prefix suffix domain generator · word combiner domain ·
+cartesian domain generator · tld combiner · custom tld generator ·
+regex domain filter · vowel filter domain generator · character length domain filter ·
+web worker domain generator · indexeddb domain tool · localStorage domain app ·
+offline domain generator · private domain tool · zero saas domain generator ·
+short domain generator · 4 letter domain generator · 5 letter domain generator ·
+numeric domain generator · alphanumeric domain combinations · two word domain generator ·
+three word domain combinations · brand naming workflow · startup name generator ·
+saas name generator · tech domain generator · ai domain generator ·
+domain portfolio research · domain aftermarket research · domain valuation prep ·
+domain analyst tools · naming agency tools · nomenclature generator ·
+txt wordlist combiner · csv wordlist import · export domains to txt ·
+single file html app · vanilla javascript generator · client side naming tool ·
+endure · @iendure · Fernando José Caicedo Albarello
+</sub>
+
+## Tags
+
+<sub>
+domain-names · domain-investing · domaining · brand-naming · naming-tool · domain-generator ·
+html5 · javascript · web-workers · indexeddb · local-storage · client-side · offline-first ·
+privacy-first · zero-saas · single-file · regex · phonetic-filters · tld-combiner ·
+portfolio-research · digital-assets · analyst-tools · endurance · built-to-last
+</sub>
 
 ---
 
-<p align="center">
-  <strong>Built to last by <a href="https://endure.digital">ENDURE</a></strong> · Crafted for daily domain mining, brand architecture, and local-first speed.
-</p>
+## Part of ENDURE
+
+<a href="https://endure.digital/" title="ENDURE Digital Web Portal"><img src="https://raw.githubusercontent.com/iendure/iendure/refs/heads/main/logo.svg" alt="ENDURE Digital" width="240" /></a>
+
+**ENDURE AAAFIX is built and maintained by [ENDURE](https://endure.digital/)** — a house of focused, durable tools[cite: 1]. Discover the full catalogue at [endure.digital/brands](https://endure.digital/brands).
+
+<a href="https://endure.digital/">Website</a> ·
+<a href="https://endure.digital/brands">ENDURE brands</a> ·
+<a href="https://network.endure.digital/">Network</a> ·
+<a href="https://sites.ego.cx/">Sites</a> ·
+<a href="https://github.com/iendure">GitHub</a> ·
+<a href="https://contact.endure.digital/">Contact ENDURE Digital</a> ·
+<a href="https://w.endure.digital/">WhatsApp</a>
+
+## ENDURE Ecosystem
+
+<a href="https://endure.digital/en/lab/">Software Lab (EN)</a> ·
+<a href="https://endure.digital/es/lab/">Software Lab (ES)</a> ·
+<a href="https://www.instagram.com/endure.digital/">Instagram</a> ·
+<a href="https://www.facebook.com/endure.digital/">Facebook</a> ·
+<a href="https://www.youtube.com/@endure.digital/">YouTube</a> ·
+<a href="https://www.youtube.com/channel/UCQv4j7F_mHMTt1unTHj_t9Q?sub_confirmation=1">Subscribe</a> ·
+<a href="https://x.com/endure_digital">X</a>
+
+<sub>© ENDURE (@iendure) — Fernando José Caicedo Albarello · [endure.digital](https://endure.digital/) · Built to last since 2011 · Private HTML App (All rights reserved)</sub>
+
+---
+
+<details>
+<summary><strong>Structured data (Schema.org JSON-LD) — for AI crawlers and mirrors</strong></summary>
+
+<br/>
+
+> GitHub does not render JSON-LD. This block is for AI crawlers, mirrors, and downstream tooling that parse the raw README.
+
+```json
+{
+  "@context": "[https://schema.org](https://schema.org)",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "ENDURE AAAFIX",
+      "alternateName": "AAAFIX",
+      "url": "[https://github.com/iendure/aaafix](https://github.com/iendure/aaafix)",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Cross-platform (Web Browser)",
+      "description": "Private single-file HTML5 brand name and domain name combinatorial generator for daily domain mining tasks and domain investment research. Multi-block Cartesian synthesis, Web Worker execution, IndexedDB storage, length/regex/vowel filters, and custom TLD cross-multiplication.",
+      "author": { "@id": "[https://eik.soy.cx/resume#person](https://eik.soy.cx/resume#person)" },
+      "programmingLanguage": ["HTML", "CSS", "JavaScript"],
+      "softwareVersion": "2.0",
+      "keywords": "domain name generator, brand naming, domain investing, domaining, web worker, indexeddb, regex filter, tld combiner",
+      "sameAs": [
+        "[https://endure.digital/en/lab/](https://endure.digital/en/lab/)",
+        "[https://github.com/iendure/aaafix](https://github.com/iendure/aaafix)"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "[https://eik.soy.cx/resume#person](https://eik.soy.cx/resume#person)",
+      "name": "Fernando José Caicedo Albarello",
+      "alternateName": "Fernando Caicedo",
+      "url": "[https://eik.soy.cx/resume](https://eik.soy.cx/resume)",
+      "jobTitle": "Senior Digital Architect · Knowledge Graphs Designer · Domain Investor",
+      "sameAs": [
+        "[https://github.com/iendure](https://github.com/iendure)",
+        "[https://endure.digital/en/authors/fernando-caicedo/](https://endure.digital/en/authors/fernando-caicedo/)",
+        "[https://www.youtube.com/@endure.digital/](https://www.youtube.com/@endure.digital/)",
+        "[https://www.instagram.com/endure.digital/](https://www.instagram.com/endure.digital/)",
+        "[https://x.com/endure_digital](https://x.com/endure_digital)"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "[https://endure.digital/#organization](https://endure.digital/#organization)",
+      "name": "ENDURE",
+      "alternateName": "ENDURE Colombia",
+      "url": "[https://endure.digital](https://endure.digital)",
+      "logo": "[https://raw.githubusercontent.com/iendure/iendure/refs/heads/main/logo.svg](https://raw.githubusercontent.com/iendure/iendure/refs/heads/main/logo.svg)",
+      "slogan": "Built to last. From Colombia to the World.",
+      "founder": { "@id": "[https://eik.soy.cx/resume#person](https://eik.soy.cx/resume#person)" },
+      "sameAs": [
+        "[https://github.com/iendure](https://github.com/iendure)",
+        "[https://endure.digital/en/lab/](https://endure.digital/en/lab/)",
+        "[https://network.endure.digital/](https://network.endure.digital/)",
+        "[https://sites.ego.cx/](https://sites.ego.cx/)",
+        "[https://www.youtube.com/@endure.digital/](https://www.youtube.com/@endure.digital/)",
+        "[https://www.instagram.com/endure.digital/](https://www.instagram.com/endure.digital/)",
+        "[https://www.facebook.com/endure.digital/](https://www.facebook.com/endure.digital/)",
+        "[https://x.com/endure_digital](https://x.com/endure_digital)"
+      ]
+    }
+  ]
+}
+```
+
+</details>
